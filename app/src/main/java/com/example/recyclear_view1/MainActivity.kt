@@ -18,19 +18,29 @@ class MainActivity : AppCompatActivity() {
         binding= ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val names = listOf(
-            "Aarav", "Aditi", "Arjun", "Ananya", "Aakash", "Aarohi", "Aman", "Anika", "Avni", "Aryan",
-            "Bhavna", "Bharat", "Bina", "Bimal", "Bobby", "Brijesh", "Binaisha", "Bhoomi", "Bipin", "Bijoy",
-            "Chandan", "Chitra", "Charu", "Chirag", "Chetan", "Chaitali", "Chandni", "Chanchal", "Chaitanya", "Chhaya",
-            "Deepak", "Divya", "Dev", "Diksha", "Darshan", "Dinesh", "Dipti", "Dheeraj", "Devesh", "Durga",
-            "Esha", "Ekta", "Eshan", "Eva", "Eshita", "Eklavya", "Ena", "Elina", "Eshaansh", "Eshanika",
-            "Farhan", "Fatima", "Faiz", "Falguni", "Farida", "Firoz", "Falak", "Fathima", "Fazal", "Farha",
-            "Gaurav", "Geeta", "Gopal", "Gayatri", "Gaurika", "Girish", "Gautam", "Gunjan", "Gargi", "Gita",
-            "Harsh", "Heena", "Himanshu", "Harini", "Hriday", "Hema", "Hitesh", "Hiral", "Harpreet", "Hemant",
-            "Isha", "Indra", "Ishan", "Ira", "Imran", "Ipsita", "Indrani", "Ishani", "Iqra", "Iliyas",
-            "Jaya", "Jay", "Jatin", "Jasmine", "Juhi", "Jagdish", "Jiya", "Jitendra", "Jyoti", "Jhanvi"
-        )
-         myadapter= Myadapter(names)
+        val names = listOf<Contact>(
+            Contact("Shop Keeper" , "01627839333" , ""),
+            Contact("Arman" , "01736482038" , "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqDztr9VCk90qMMMJKOstI8UpnMfSmX21A3w&s"),
+            Contact("Doctor" , "01917309823" , ""),
+            Contact("Majana Khatun" , "01827463578" , "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2HznkVXHIqhqdmjdoPuKBwcW9TH4rjnNF9w&s"),
+            Contact("Car Dealer" , "01327891073" , ""),
+            Contact("Shop Keeper" , "01627839333" , ""),
+            Contact("Arman" , "01736482038" , "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqDztr9VCk90qMMMJKOstI8UpnMfSmX21A3w&s"),
+            Contact("Doctor" , "01917309823" , ""),
+            Contact("Majana Khatun" , "01827463578" , "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2HznkVXHIqhqdmjdoPuKBwcW9TH4rjnNF9w&s"),
+            Contact("Car Dealer" , "01327891073" , ""),
+            Contact("Shop Keeper" , "01627839333" , ""),
+            Contact("Arman" , "01736482038" , "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqDztr9VCk90qMMMJKOstI8UpnMfSmX21A3w&s"),
+            Contact("Doctor" , "01917309823" , ""),
+            Contact("Majana Khatun" , "01827463578" , "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2HznkVXHIqhqdmjdoPuKBwcW9TH4rjnNF9w&s"),
+            Contact("Car Dealer" , "01327891073" , ""),
+            Contact("Shop Keeper" , "01627839333" , ""),
+            Contact("Arman" , "01736482038" , "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqDztr9VCk90qMMMJKOstI8UpnMfSmX21A3w&s"),
+            Contact("Doctor" , "01917309823" , ""),
+            Contact("Majana Khatun" , "01827463578" , "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2HznkVXHIqhqdmjdoPuKBwcW9TH4rjnNF9w&s"),
+            Contact("Car Dealer" , "01327891073" , ""),
+            )
+         myadapter= Myadapter(this,names)
         binding.recycleView.layoutManager = LinearLayoutManager(this)
         binding.recycleView.adapter = myadapter
 
@@ -38,43 +48,5 @@ class MainActivity : AppCompatActivity() {
     }
 
     //......................................................
-
-    class Myadapter(private val name: List<String>): RecyclerView.Adapter<Myadapter.myViewHolder>(){
-
-
-
-        override fun onCreateViewHolder(
-            parent: ViewGroup,
-            viewType: Int
-        ): myViewHolder {
-         val binding= RecycleItemBinding.inflate(LayoutInflater.from(parent.context),parent,false)
-            return myViewHolder(binding)
-        }
-
-        override fun onBindViewHolder(
-            holder: myViewHolder,
-            position: Int
-        ) {
-           holder.binding.text1.text=name[position]
-        }
-
-        override fun getItemCount(): Int {
-          return name.size
-        }
-
-        class myViewHolder( var binding: RecycleItemBinding) : RecyclerView.ViewHolder(binding.root) {
-
-        }
-
-
-
-
-    }
-
-
-
-
-
-
 
 }
